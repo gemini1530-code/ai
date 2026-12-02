@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마음 이음 활동 시연</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 상단 고정 안내 + 5개 탭. 탭 색은 H-E-A-R-T 단계 색을 따른다 (H 2개, E 2개, R 1개) */
+:root {
+  --bg: #f6f5f2;
+  --card: #ffffff;
+  --ink: #23262b;
+  --muted: #5f6670;
+  --line: #dcdad4;
+  --h: #b9473d;   --h-soft: #f8e4e1;
+  --e: #9a6608;   --e-soft: #f7ecd2;
+  --r: #2a6199;   --r-soft: #dfeaf6;
+  --ok: #2e7d4f;  --ok-soft: #def1e5;
+  --warn: #a15c00; --warn-soft: #fbeccd;
+  --bad: #b3261e; --bad-soft: #fbe3e0;
+  --accent: var(--h); --accent-soft: var(--h-soft);
+  --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17191c; --card: #202327; --ink: #ecebe7; --muted: #a3a8b0; --line: #3a3e44;
+    --h: #ef8a80; --h-soft: #3c2522; --e: #e6b45a; --e-soft: #392d14; --r: #86b4e6; --r-soft: #1f2f42;
+    --ok: #74c895; --ok-soft: #1c3326; --warn: #e9b35b; --warn-soft: #3a2d12; --bad: #f09a93; --bad-soft: #3d2320;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17191c; --card: #202327; --ink: #ecebe7; --muted: #a3a8b0; --line: #3a3e44;
+  --h: #ef8a80; --h-soft: #3c2522; --e: #e6b45a; --e-soft: #392d14; --r: #86b4e6; --r-soft: #1f2f42;
+  --ok: #74c895; --ok-soft: #1c3326; --warn: #e9b35b; --warn-soft: #3a2d12; --bad: #f09a93; --bad-soft: #3d2320;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.65; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 56px; }
+h1 { font-size: 1.5rem; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-size: 1.2rem; margin: 0 0 6px; text-wrap: balance; }
+h3 { font-size: 1.02rem; margin: 18px 0 6px; }
+p { margin: 0 0 10px; }
+.sub { color: var(--muted); margin: 0 0 14px; }
+.notice { background: var(--warn-soft); color: var(--ink); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 6px; font-size: .92rem; margin-bottom: 16px; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; border-bottom: 2px solid var(--line); }
+.tab { flex: 0 0 auto; font: inherit; font-size: .95rem; cursor: pointer; background: transparent; color: var(--muted); border: 0; border-bottom: 4px solid transparent; padding: 10px 12px 8px; margin-bottom: -2px; text-align: left; }
+.tab small { display: block; font-size: .74rem; letter-spacing: 0; }
+.tab[aria-selected="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.tab:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.panel { display: none; padding-top: 18px; }
+.panel.on { display: block; }
+.badge { display: inline-block; font-size: .78rem; font-weight: 700; color: #fff; background: var(--accent); padding: 1px 9px; border-radius: 999px; margin-right: 6px; }
+:root[data-theme="dark"] .badge, :root:not([data-theme="light"]) .badge { color: #17191c; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: .9rem; margin-bottom: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 700px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+button.btn { font: inherit; font-weight: 700; cursor: pointer; border: 0; background: var(--accent); color: #fff; padding: 8px 16px; border-radius: 8px; }
+:root[data-theme="dark"] button.btn, :root:not([data-theme="light"]) button.btn { color: #17191c; }
+button.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
+button.btn.small { padding: 4px 10px; font-size: .86rem; }
+button.btn:disabled { opacity: .45; cursor: not-allowed; }
+input[type=text], textarea, select { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+textarea { min-height: 84px; resize: vertical; }
+label.lbl { display: block; font-weight: 700; font-size: .92rem; margin: 10px 0 4px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chip { font: inherit; font-size: .9rem; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 700; }
+.chip.item { cursor: default; border-radius: 8px; display: inline-flex; gap: 8px; align-items: center; }
+.chip.item button { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 1rem; line-height: 1; padding: 0; }
+details.teacher { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0 16px; margin-bottom: 14px; }
+details.teacher summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+details.teacher[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+details.teacher .inner { padding-bottom: 14px; }
+.prompt { background: var(--bg); border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; margin: 6px 0; }
+ol.flow, ul.plain { margin: 6px 0 10px; padding-left: 22px; }
+ol.flow li, ul.plain li { margin-bottom: 4px; }
+.bar { height: 22px; background: var(--line); border-radius: 6px; overflow: hidden; position: relative; }
+.bar > i { display: block; height: 100%; }
+.bar-row { display: grid; grid-template-columns: 110px 1fr 52px; gap: 10px; align-items: center; margin: 6px 0; font-size: .92rem; }
+.pct { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.msg { padding: 10px 14px; border-radius: 8px; margin: 10px 0; }
+.msg.ok { background: var(--ok-soft); }
+.msg.warn { background: var(--warn-soft); }
+.msg.bad { background: var(--bad-soft); }
+.story { font-size: 1.02rem; line-height: 1.85; }
+.sent { display: block; width: 100%; text-align: left; font: inherit; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 6px 0; cursor: pointer; }
+.sent[aria-pressed="true"] { background: var(--warn-soft); border-color: var(--warn); }
+.sent.found { background: var(--ok-soft); border-color: var(--ok); }
+.sent.missed { background: var(--bad-soft); border-color: var(--bad); }
+.sent.wrongpick { background: var(--bad-soft); border-color: var(--bad); text-decoration: line-through; }
+.dots { display: flex; gap: 6px; margin: 4px 0 10px; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+.dots i.done { background: var(--ok); }
+.dots i.cur { outline: 3px solid var(--accent); outline-offset: 1px; background: var(--card); }
+.hint { background: var(--e-soft); border-radius: 8px; padding: 8px 12px; margin: 6px 0; }
+.cardface { min-height: 120px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px; border: 2px solid var(--accent); border-radius: 12px; background: var(--card); font-weight: 500; cursor: pointer; font: inherit; color: var(--ink); width: 100%; }
+.cardface.back { background: var(--accent-soft); font-weight: 700; }
+.agree { background: #fffdf7; color: #23262b; border: 3px double var(--r); border-radius: 10px; padding: 18px; }
+.agree h3 { margin-top: 0; text-align: center; font-size: 1.2rem; }
+.agree ul { padding-left: 20px; margin: 6px 0; }
+table.cmp { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.cmp th, table.cmp td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+table.cmp th { background: var(--accent-soft); }
+.tiny { font-size: .84rem; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) { .bar > i { transition: width .5s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>마음 이음 활동 시연</h1>
+  <p class="sub">2027 AI 연구시범학교 계획서의 신규 활동 5가지가 수업에서 어떻게 진행되는지 직접 눌러 보는 시연 화면입니다.</p>
+  <div class="notice">이 화면에 입력한 내용은 이 브라우저 안에서만 처리되고 저장·전송되지 않습니다. 학생 이름과 실제 사건은 입력하지 않습니다. 모든 사례는 지어낸 것입니다.</div>
+
+  <div class="tabs" role="tablist" aria-label="활동 선택" id="tabs">
+    <button class="tab" role="tab" id="t0" aria-selected="true" aria-controls="p0" data-c="h"><small>H 마음 열기</small>마음 분류기</button>
+    <button class="tab" role="tab" id="t1" aria-selected="false" aria-controls="p1" data-c="h"><small>H 마음 열기</small>세 가지 시점</button>
+    <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" data-c="e"><small>E 힘 기르기</small>단계별 힌트 연습</button>
+    <button class="tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" data-c="e"><small>E 힘 기르기</small>오답 AI 바로잡기</button>
+    <button class="tab" role="tab" id="t4" aria-selected="false" aria-controls="p4" data-c="r"><small>R 이웃으로</small>가정 미션</button>
+  </div>
+
+  <!-- ============ 0. 마음 분류기 ============ -->
+  <section class="panel on" id="p0" role="tabpanel" aria-labelledby="t0">
+    <h2><span class="badge">H</span>마음 분류기 만들기</h2>
+    <div class="meta"><span>3~6학년</span><span>학교자율시간·창체 40분 × 2차시</span><span>모둠 활동(교사 계정 1대로 시연 가능)</span></div>
+
+    <div class="card">
+      <p><b>1단계. 문장 모으기.</b> 모둠이 두 종류의 문장을 모읍니다. 처음 6개씩은 교사가 준 예시 카드이고, 학생들이 지어낸 문장을 더합니다.</p>
+      <div class="grid2">
+        <div>
+          <label class="lbl" for="in-good" style="color:var(--ok)">힘이 되는 말</label>
+          <div class="row"><input type="text" id="in-good" placeholder="예: 천천히 해도 괜찮아" maxlength="40"><button class="btn small" id="add-good" style="background:var(--ok)">추가</button></div>
+          <div class="chips" id="list-good"></div>
+        </div>
+        <div>
+          <label class="lbl" for="in-bad" style="color:var(--bad)">상처 주는 말</label>
+          <div class="row"><input type="text" id="in-bad" placeholder="예: 넌 왜 이렇게 느려" maxlength="40"><button class="btn small" id="add-bad" style="background:var(--bad)">추가</button></div>
+          <div class="chips" id="list-bad"></div>
+        </div>
+      </div>
+      <p class="tiny" id="count-info"></p>
+      <button class="btn" id="train">2단계. 모델 학습시키기</button>
+      <span id="train-state" class="tiny" style="margin-left:8px"></span>
+    </div>
+
+    <div class="card" id="test-card" hidden>
+      <p><b>3단계. AI에게 새 문장 시험해 보기.</b> AI가 어느 쪽 말이라고 생각하는지 확률로 보여 줍니다.</p>
+      <div class="row"><input type="text" id="in-test" placeholder="시험해 볼 문장을 쓰세요" maxlength="40" style="flex:1 1 220px"><button class="btn" id="run-test">분류하기</button></div>
+      <div class="chips" id="examples"></div>
+      <div id="result" aria-live="polite"></div>
+      <h3>토론 목록</h3>
+      <p class="tiny">AI가 헷갈리거나 틀린 문장을 담아 두고 모둠이 이유를 이야기합니다.</p>
+      <div class="chips" id="debate"></div>
+    </div>
+
+    <details class="teacher"><summary>교사 준비와 수업 흐름</summary><div class="inner">
+      <h3>이 화면과 실제 수업의 차이</h3>
+      <p>이 화면은 엔트리의 텍스트 분류 모델 학습을 단순하게 흉내 낸 시연입니다(글자 단위로 비슷한 문장을 찾는 방식). 실제 수업은 엔트리의 인공지능 블록에서 텍스트 분류 모델을 만들어 진행하는 것을 권장합니다. 메뉴 이름은 엔트리 버전에 따라 다를 수 있습니다. 학생 계정이 필요한지, 입력 데이터가 서버에 저장되는지는 수업 전에 교사 계정으로 직접 확인하세요.</p>
+      <h3>수업 흐름</h3>
+      <ol class="flow">
+        <li>준비: 예시 카드 12장(힘이 되는 말 6, 상처 주는 말 6)을 인쇄합니다. 실제 학급에서 오간 말은 쓰지 않습니다.</li>
+        <li>1차시: 모둠별로 문장을 각각 10개 이상으로 늘리고 모델을 학습시킵니다.</li>
+        <li>2차시: 새 문장을 시험하고, 헷갈린 문장을 토론합니다. 데이터를 더 넣어 다시 학습시키면 결과가 어떻게 달라지는지 비교합니다.</li>
+      </ol>
+      <h3>토론 질문</h3>
+      <ul class="plain">
+        <li>같은 말인데 말투와 상황에 따라 힘이 되기도 하고 상처가 되기도 하나요?</li>
+        <li>AI가 틀린 이유는 문장 수가 적어서인가요, 문장이 어려워서인가요?</li>
+        <li>AI는 말을 들은 사람의 마음을 알 수 있나요? 누가 알 수 있나요?</li>
+      </ul>
+    </div></details>
+  </section>
+
+  <!-- ============ 1. 세 가지 시점 ============ -->
+  <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1" hidden>
+    <h2><span class="badge">H</span>세 가지 시점 바꿔 보기</h2>
+    <div class="meta"><span>3~6학년</span><span>국어·도덕 연계 40분</span><span>학생은 AI에 입력하지 않음</span></div>
+
+    <div class="card">
+      <p class="tiny">가상 사례입니다. 실제 사건과 관계가 없습니다. 읽다가 마음이 힘들어지면 선생님께 말해요.</p>
+      <p><b>1단계. 사건을 읽기.</b> 쉬는 시간에 지호가 소율이의 필통을 들고 "촌스럽다"고 말하며 돌아다녔고, 하준이가 그 장면을 보았습니다. 세 사람의 이야기를 차례로 읽어 보세요.</p>
+      <div class="row" role="tablist" id="pov-tabs" aria-label="시점 선택"></div>
+      <div class="story card" id="pov-text" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <p><b>2단계. 마음 단어 고르기.</b> 이 사람이 느꼈을 마음을 모두 고르세요.</p>
+      <div id="pov-words-head" style="font-weight:700"></div>
+      <div class="chips" id="word-chips"></div>
+      <p><b>3단계. 하고 싶은 말 쓰기.</b></p>
+      <label class="lbl" for="pov-say" id="pov-say-lbl"></label>
+      <textarea id="pov-say" placeholder="한두 문장으로 써 보세요. 이름은 쓰지 않아요."></textarea>
+      <p class="tiny">시점을 바꿀 때마다 쓴 내용은 이 화면에 그대로 남아 있습니다.</p>
+    </div>
+
+    <div class="card">
+      <p><b>4단계. 세 사람의 마음 비교.</b></p>
+      <div style="overflow-x:auto"><table class="cmp" id="cmp"></table></div>
+    </div>
+
+    <details class="teacher"><summary>교사 준비와 수업 흐름</summary><div class="inner">
+      <h3>교사가 AI로 자료 만들기</h3>
+      <p>학교 업무용으로 허용된 AI 도구에 아래처럼 요청합니다. 학생 이름, 학급, 실제 사건은 쓰지 않습니다.</p>
+      <div class="prompt" id="pr-pov">초등학교 3학년이 읽을 수 있는 쉬운 말로, 가상의 놀림 상황을 세 사람의 시점으로 각각 5문장씩 써 주세요.
+- 상황: 쉬는 시간에 한 학생이 다른 학생의 물건을 보고 놀림
+- 시점: ① 놀림받은 학생 ② 놀린 학생 ③ 지켜본 학생
+- 인물 이름은 현실에 흔한 이름을 피하고, 폭력 장면은 자세히 쓰지 않기
+- 마지막 문장은 앞으로 할 수 있는 행동이 암시되도록 쓰기</div>
+      <button class="btn small ghost" data-copy="pr-pov">요청문 복사</button>
+      <h3>교사 확인 목록</h3>
+      <ul class="plain">
+        <li>우리 반이나 우리 학교에서 있었던 일과 닮았는지 확인합니다. 닮았으면 상황을 바꿉니다.</li>
+        <li>가해 시점이 변명처럼 읽히지 않는지, 방관 시점이 죄책감만 키우지 않는지 읽어 봅니다.</li>
+        <li>피해 학생이 있는 학급이라면 해당 학생의 반응을 미리 살필 방법을 정합니다.</li>
+      </ul>
+      <h3>수업 흐름</h3>
+      <ol class="flow">
+        <li>세 글을 모둠이 나눠 읽고, 마음 단어를 고릅니다.</li>
+        <li>세 사람의 마음이 어디서 같고 어디서 다른지 표로 비교합니다.</li>
+        <li>각 인물에게 하고 싶은 말을 쓰고, 방관한 사람이 할 수 있었던 일을 함께 찾습니다.</li>
+      </ol>
+    </div></details>
+  </section>
+
+  <!-- ============ 2. 단계별 힌트 연습 ============ -->
+  <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+    <h2><span class="badge">E</span>단계별 힌트 연습</h2>
+    <div class="meta"><span>국어·수학 기초 단원</span><span>개별 또는 짝 활동 15분</span><span>교사가 만든 문항과 힌트를 슬라이드·카드로 제공</span></div>
+
+    <div class="card" id="hint-card"></div>
+
+    <details class="teacher"><summary>교사 준비와 수업 흐름</summary><div class="inner">
+      <h3>교사가 AI로 힌트 만들기</h3>
+      <div class="prompt" id="pr-hint">다음 문제를 초등학교 3학년이 풀 수 있도록 힌트 3단계로 만들어 주세요.
+- 1단계: 문제가 무엇을 묻는지 짚어 주는 말 (풀이 방법과 답은 말하지 않기)
+- 2단계: 어떤 방법으로 풀지 알려 주는 말 (답은 말하지 않기)
+- 3단계: 풀이 과정과 답
+- 각 단계는 두 문장 이내, 격려하는 말투로 쓰기
+- 학생 이름이나 개인정보는 쓰지 않기
+
+문제: (여기에 문항 붙여넣기)</div>
+      <button class="btn small ghost" data-copy="pr-hint">요청문 복사</button>
+      <h3>교사 확인 목록</h3>
+      <ul class="plain">
+        <li>계산은 AI 말을 믿지 말고 교사가 직접 다시 계산합니다.</li>
+        <li>1, 2단계에 답이 드러나지 않았는지 확인합니다.</li>
+        <li>말투가 학생을 평가하거나 다그치지 않는지 확인합니다.</li>
+      </ul>
+      <h3>제공 방식과 수업 흐름</h3>
+      <ul class="plain">
+        <li>인쇄물: 문제 아래에 힌트를 접어 붙인 카드(학습지 참고)</li>
+        <li>화면: 슬라이드에서 힌트를 클릭하면 나타나게 설정</li>
+      </ul>
+      <ol class="flow">
+        <li>학생은 먼저 힌트 없이 풉니다.</li>
+        <li>막히면 힌트를 한 단계씩만 열고, 열 때마다 다시 풀어 봅니다.</li>
+        <li>끝나면 "몇 번 다시 풀었는지"를 성장 기록에 적습니다. 횟수가 많아도 점수를 깎지 않습니다.</li>
+      </ol>
+    </div></details>
+  </section>
+
+  <!-- ============ 3. 오답 AI 바로잡기 ============ -->
+  <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+    <h2><span class="badge">E</span>오답 AI 바로잡기</h2>
+    <div class="meta"><span>3~6학년</span><span>과목 복습 20분</span><span>모둠 활동, 학생은 AI에 입력하지 않음</span></div>
+
+    <div class="card">
+      <p><b>헷갈리는 AI 친구 '별이'가 소리에 대해 설명했어요.</b> 틀렸다고 생각하는 문장을 눌러 보세요. (3~4문장 정도가 틀렸을 거예요)</p>
+      <div id="wrong-list"></div>
+      <div class="row"><button class="btn" id="check-wrong">확인하기</button><button class="btn ghost" id="reset-wrong">다시 하기</button></div>
+      <div id="wrong-result" aria-live="polite"></div>
+    </div>
+
+    <details class="teacher"><summary>교사 준비와 수업 흐름</summary><div class="inner">
+      <h3>교사가 AI로 오답 카드 만들기</h3>
+      <div class="prompt" id="pr-wrong">초등학교 3학년 과학 '소리의 성질' 단원을 설명하는 5문장 글을 써 주세요.
+- 5문장 중 3문장은 일부러 틀린 내용으로 쓰기
+- 글 아래에 따로, 문장별로 맞음/틀림과 고친 문장, 이유를 표로 정리하기
+- 3학년이 이해하는 쉬운 낱말만 쓰기</div>
+      <button class="btn small ghost" data-copy="pr-wrong">요청문 복사</button>
+      <h3>교사 확인 목록</h3>
+      <ul class="plain">
+        <li>AI가 만든 정답표가 틀리는 경우가 있으니 교과서와 대조해 교사가 직접 확인합니다.</li>
+        <li>틀린 문장이 학생이 흔히 갖는 오개념과 이어지는지 확인합니다.</li>
+        <li>틀린 문장 수를 학생에게 미리 알려 줄지 정합니다. 처음에는 알려 주면 쉽습니다.</li>
+      </ul>
+      <h3>수업 흐름</h3>
+      <ol class="flow">
+        <li>모둠이 카드를 읽고 틀린 곳에 형광펜을 칩니다.</li>
+        <li>틀린 문장을 고쳐 쓰고, 왜 틀렸는지 자기 말로 설명합니다.</li>
+        <li>다른 모둠과 비교하고, 교사가 정답표로 확인합니다.</li>
+      </ol>
+    </div></details>
+  </section>
+
+  <!-- ============ 4. 가정 미션 ============ -->
+  <section class="panel" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
+    <h2><span class="badge">R</span>가정 미션: 가족 챌린지</h2>
+    <div class="meta"><span>학기별 1회</span><span>학부모 연수와 가정통신문으로 종이 활동지 배부</span><span>가정에서 AI를 쓰지 않아도 참여 가능</span></div>
+
+    <div class="card">
+      <p><b>미션 1. 우리 집 AI 사용 약속 만들기.</b> 가족이 모여 항목을 고르면 약속 카드가 만들어집니다. 실제로는 학교에서 보낸 활동지에 손으로 씁니다.</p>
+      <div class="grid2">
+        <div>
+          <label class="lbl" for="ag-time">하루 사용 시간</label>
+          <select id="ag-time"><option>AI는 쓰지 않아요</option><option>하루 30분 이내</option><option selected>하루 1시간 이내</option><option>숙제할 때만</option></select>
+          <label class="lbl">사용 장소</label>
+          <div class="chips" id="ag-place"></div>
+          <label class="lbl" for="ag-name">우리 가족 이름 (별명도 좋아요)</label>
+          <input type="text" id="ag-name" placeholder="예: 행복네" maxlength="12">
+        </div>
+        <div>
+          <label class="lbl">지킬 약속 (3개 이상 고르기)</label>
+          <div class="chips" id="ag-rules"></div>
+          <label class="lbl" for="ag-own">우리 가족만의 약속 한 가지</label>
+          <input type="text" id="ag-own" placeholder="예: 저녁 먹을 때는 쓰지 않기" maxlength="40">
+        </div>
+      </div>
+      <h3>약속 카드 미리 보기</h3>
+      <div class="agree" id="ag-card"></div>
+      <div class="row" style="margin-top:8px"><button class="btn small ghost" id="ag-copy">약속 내용 복사</button><span class="tiny" id="ag-copy-state"></span></div>
+    </div>
+
+    <div class="card">
+      <p><b>미션 2. 마음 대화 카드.</b> 카드를 3장 뽑아 가족이 한 가지씩 이야기를 나눕니다. 카드를 누르면 뒤집힙니다.</p>
+      <div class="grid3" id="deck"></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="draw">카드 다시 뽑기</button></div>
+    </div>
+
+    <details class="teacher"><summary>교사 준비와 운영 방법</summary><div class="inner">
+      <h3>운영 순서</h3>
+      <ol class="flow">
+        <li>학부모 연수를 학기별 1회 열어 AI 소양과 사이버폭력 예방을 안내합니다. 참석하지 못한 가정에는 안내 자료를 배부합니다.</li>
+        <li>가정통신문과 함께 활동지(약속 카드, 마음 대화 카드)를 보냅니다.</li>
+        <li>가정에서 활동하고, 약속 카드는 학급 게시판이나 소식지에 이름을 지우고 올립니다.</li>
+        <li>가정에서 AI를 쓰지 않는 가족도 참여할 수 있도록 "AI는 쓰지 않아요"를 선택지에 둡니다.</li>
+      </ol>
+      <h3>유의할 점</h3>
+      <ul class="plain">
+        <li>가정에서 학생이 AI와 대화하도록 요구하지 않습니다.</li>
+        <li>가정 상황이 다양하므로 제출을 평가에 반영하지 않습니다.</li>
+        <li>사진이나 가족 이야기를 게시할 때는 동의를 받습니다.</li>
+      </ul>
+    </div></details>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* ---------- 탭 ---------- */
+  var tabs = $$(".tab"), panels = $$(".panel");
+  var accents = { h: ["--h", "--h-soft"], e: ["--e", "--e-soft"], r: ["--r", "--r-soft"] };
+  function show(i) {
+    tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === i ? "true" : "false"); });
+    panels.forEach(function (p, k) { p.classList.toggle("on", k === i); p.hidden = k !== i; });
+    var a = accents[tabs[i].dataset.c];
+    document.documentElement.style.setProperty("--accent", "var(" + a[0] + ")");
+    document.documentElement.style.setProperty("--accent-soft", "var(" + a[1] + ")");
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(i); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        var n = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+        show(n); tabs[n].focus();
+      }
+    });
+  });
+  show(0);
+
+  /* ---------- 복사 버튼 ---------- */
+  $$("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var txt = document.getElementById(b.dataset.copy).textContent;
+      var done = function (ok) { var o = b.textContent; b.textContent = ok ? "복사했어요" : "글을 직접 선택해 복사하세요"; setTimeout(function () { b.textContent = o; }, 1800); };
+      try { navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
+    });
+  });
+
+  /* =====================================================
+     0. 마음 분류기 (글자 단위 나이브 베이즈 시연)
+     ===================================================== */
+  var data = {
+    good: ["괜찮아, 같이 해 보자", "네 덕분에 힘이 났어", "잘했어, 고마워", "천천히 해도 돼", "같이 놀자", "도와줘서 고마워"],
+    bad: ["너랑은 안 놀아", "넌 왜 이렇게 못해", "저리 가", "바보 같아", "아무도 너 안 좋아해", "너 때문에 망쳤어"]
+  };
+  var model = null;
+  function feats(t) {
+    t = t.replace(/[^가-힣a-zA-Z0-9]/g, "");
+    var f = [];
+    for (var i = 0; i < t.length; i++) { f.push(t[i]); if (i < t.length - 1) f.push(t[i] + t[i + 1]); }
+    return f;
+  }
+  function train() {
+    var m = { cnt: { good: {}, bad: {} }, tot: { good: 0, bad: 0 }, n: { good: data.good.length, bad: data.bad.length }, vocab: {} };
+    ["good", "bad"].forEach(function (c) {
+      data[c].forEach(function (s) {
+        feats(s).forEach(function (w) { m.cnt[c][w] = (m.cnt[c][w] || 0) + 1; m.tot[c]++; m.vocab[w] = 1; });
+      });
+    });
+    m.V = Object.keys(m.vocab).length;
+    return m;
+  }
+  function predict(m, text) {
+    var f = feats(text), lp = {};
+    if (!f.length) return null;
+    ["good", "bad"].forEach(function (c) {
+      var s = Math.log((m.n[c] + 1) / (m.n.good + m.n.bad + 2));
+      f.forEach(function (w) { s += Math.log(((m.cnt[c][w] || 0) + 1) / (m.tot[c] + m.V + 1)); });
+      lp[c] = s;
+    });
+    var mx = Math.max(lp.good, lp.bad), a = Math.exp(lp.good - mx), b = Math.exp(lp.bad - mx);
+    return { good: a / (a + b), bad: b / (a + b) };
+  }
+  function renderLists() {
+    ["good", "bad"].forEach(function (c) {
+      var box = $("#list-" + c); box.innerHTML = "";
+      data[c].forEach(function (s, i) {
+        var el = document.createElement("span"); el.className = "chip item";
+        el.innerHTML = esc(s) + '<button aria-label="' + esc(s) + ' 지우기">×</button>';
+        el.querySelector("button").addEventListener("click", function () { data[c].splice(i, 1); renderLists(); invalidate(); });
+        box.appendChild(el);
+      });
+    });
+    $("#count-info").textContent = "힘이 되는 말 " + data.good.length + "개, 상처 주는 말 " + data.bad.length + "개. 각각 10개 이상이면 AI가 더 잘 맞혀요.";
+  }
+  function invalidate() { model = null; $("#train-state").textContent = "문장이 바뀌었어요. 다시 학습시켜 주세요."; }
+  function addSent(c) {
+    var inp = $("#in-" + c), v = inp.value.trim();
+    if (!v) return;
+    data[c].push(v); inp.value = ""; renderLists(); invalidate(); inp.focus();
+  }
+  $("#add-good").addEventListener("click", function () { addSent("good"); });
+  $("#add-bad").addEventListener("click", function () { addSent("bad"); });
+  ["good", "bad"].forEach(function (c) { $("#in-" + c).addEventListener("keydown", function (e) { if (e.key === "Enter") addSent(c); }); });
+  $("#train").addEventListener("click", function () {
+    if (data.good.length < 2 || data.bad.length < 2) { $("#train-state").textContent = "각각 2개 이상 있어야 학습할 수 있어요."; return; }
+    var st = $("#train-state"); st.textContent = "학습 중…";
+    setTimeout(function () {
+      model = train(); st.textContent = "학습 완료! 학습한 문장 " + (data.good.length + data.bad.length) + "개";
+      $("#test-card").hidden = false; $("#result").innerHTML = "";
+    }, 500);
+  });
+  var exs = ["이리 와, 같이 하자", "그것도 못 하냐", "너 진짜 웃긴다", "와, 대단하다"];
+  exs.forEach(function (s) {
+    var b = document.createElement("button"); b.className = "chip"; b.textContent = s;
+    b.addEventListener("click", function () { $("#in-test").value = s; runTest(); });
+    $("#examples").appendChild(b);
+  });
+  var debate = [];
+  function renderDebate() {
+    var box = $("#debate"); box.innerHTML = "";
+    if (!debate.length) { box.innerHTML = '<span class="tiny">아직 없어요.</span>'; return; }
+    debate.forEach(function (s) { var e = document.createElement("span"); e.className = "chip item"; e.textContent = s; box.appendChild(e); });
+  }
+  function runTest() {
+    var t = $("#in-test").value.trim(), out = $("#result");
+    if (!model) { out.innerHTML = '<div class="msg warn">먼저 "모델 학습시키기"를 눌러 주세요.</div>'; return; }
+    var p = predict(model, t);
+    if (!p) { out.innerHTML = '<div class="msg warn">한글이나 글자가 들어간 문장을 써 주세요.</div>'; return; }
+    var g = Math.round(p.good * 100), b = 100 - g, top = Math.max(g, b);
+    var verdict = top < 70 ? '<div class="msg warn"><b>AI가 헷갈려요.</b> 이 문장은 말투와 상황에 따라 다르게 들릴 수 있어요. 토론 목록에 담아 이유를 이야기해 보세요.</div>'
+      : '<div class="msg ok">AI는 <b>' + (g > b ? "힘이 되는 말" : "상처 주는 말") + '</b>이라고 생각해요. 사람이 보기에도 같은가요?</div>';
+    out.innerHTML = '<div class="bar-row"><span>힘이 되는 말</span><div class="bar"><i style="width:' + g + '%;background:var(--ok)"></i></div><span class="pct">' + g + '%</span></div>'
+      + '<div class="bar-row"><span>상처 주는 말</span><div class="bar"><i style="width:' + b + '%;background:var(--bad)"></i></div><span class="pct">' + b + '%</span></div>'
+      + verdict + '<button class="btn small ghost" id="to-debate">토론 목록에 담기</button>';
+    $("#to-debate").addEventListener("click", function () { if (debate.indexOf(t) < 0) debate.push(t); renderDebate(); });
+  }
+  $("#run-test").addEventListener("click", runTest);
+  $("#in-test").addEventListener("keydown", function (e) { if (e.key === "Enter") runTest(); });
+  renderLists(); renderDebate();
+  $("#train-state").textContent = "아직 학습하지 않았어요.";
+
+  /* =====================================================
+     1. 세 가지 시점
+     ===================================================== */
+  var povs = [
+    { k: "피해", who: "소율이(놀림받은 학생)", text: "쉬는 시간에 지호가 내 필통을 들고 '촌스럽다'고 큰 소리로 말했다. 친구들이 나를 쳐다보는 것 같아서 얼굴이 뜨거워졌다. 필통을 돌려 달라고 하고 싶었지만 목소리가 나오지 않았다. 속이 답답하고 학교에 오기 싫어졌다. 누군가 '그만해'라고 말해 줬으면 좋겠다고 생각했다." },
+    { k: "가해", who: "지호(놀린 학생)", text: "소율이 필통이 다른 애들 것과 달라서 웃기다고 생각했다. 장난으로 말한 건데 친구들이 웃어서 더 크게 말했다. 소율이가 아무 말도 안 해서 괜찮은 줄 알았다. 그런데 소율이 표정이 굳어 있어서 조금 불편했다. 지금 생각해 보니 내가 장난이라고 한 말이 소율이에게는 아팠을 수도 있다." },
+    { k: "방관", who: "하준이(지켜본 학생)", text: "나는 그 모습을 가까이에서 보았다. 소율이가 힘들어 보였지만 내가 말하면 나도 놀림받을까 봐 무서웠다. 그래서 책을 보는 척했다. 마음이 불편했지만 아무 말도 하지 못했다. 다음에는 선생님께 말하거나 소율이 옆에 가 있어 줄 수 있을 것 같다." }
+  ];
+  var words = ["부끄러움", "속상함", "무서움", "미안함", "불편함", "외로움", "화남", "답답함", "걱정", "재미있음", "안도감"];
+  var povSel = [[], [], []], povSay = ["", "", ""], curPov = 0;
+  function renderPovTabs() {
+    var box = $("#pov-tabs"); box.innerHTML = "";
+    povs.forEach(function (p, i) {
+      var b = document.createElement("button"); b.className = "chip"; b.setAttribute("aria-pressed", i === curPov ? "true" : "false");
+      b.textContent = p.k + " 시점"; b.addEventListener("click", function () { povSay[curPov] = $("#pov-say").value; curPov = i; renderPov(); });
+      box.appendChild(b);
+    });
+  }
+  function renderPov() {
+    renderPovTabs();
+    var p = povs[curPov];
+    $("#pov-text").innerHTML = "<b>" + esc(p.who) + "의 이야기</b><br>" + esc(p.text);
+    $("#pov-words-head").textContent = p.who + "의 마음";
+    var box = $("#word-chips"); box.innerHTML = "";
+    words.forEach(function (w) {
+      var b = document.createElement("button"); b.className = "chip"; b.textContent = w;
+      b.setAttribute("aria-pressed", povSel[curPov].indexOf(w) >= 0 ? "true" : "false");
+      b.addEventListener("click", function () {
+        var a = povSel[curPov], k = a.indexOf(w); if (k >= 0) a.splice(k, 1); else a.push(w);
+        b.setAttribute("aria-pressed", k >= 0 ? "false" : "true"); renderCmp();
+      });
+      box.appendChild(b);
+    });
+    $("#pov-say-lbl").textContent = p.who + "에게 하고 싶은 말";
+    $("#pov-say").value = povSay[curPov];
+    renderCmp();
+  }
+  $("#pov-say").addEventListener("input", function () { povSay[curPov] = this.value; renderCmp(); });
+  function renderCmp() {
+    var h = "<tr><th>시점</th><th>고른 마음 단어</th><th>하고 싶은 말</th></tr>";
+    povs.forEach(function (p, i) {
+      h += "<tr><td>" + esc(p.k) + "</td><td>" + (povSel[i].length ? esc(povSel[i].join(", ")) : '<span class="tiny">아직 없어요</span>') + "</td><td>" + (povSay[i] ? esc(povSay[i]) : '<span class="tiny">아직 없어요</span>') + "</td></tr>";
+    });
+    var all = povSel.map(function (a) { return a; }), common = words.filter(function (w) { return all.every(function (a) { return a.indexOf(w) >= 0; }); });
+    h += '<tr><td colspan="3"><b>세 사람이 모두 고른 마음:</b> ' + (common.length ? esc(common.join(", ")) : "아직 없어요") + "</td></tr>";
+    $("#cmp").innerHTML = h;
+  }
+  renderPov();
+
+  /* =====================================================
+     2. 단계별 힌트 연습
+     ===================================================== */
+  var qs = [
+    { type: "num", q: "한 상자에 사탕이 12개씩 들어 있습니다. 사탕 4상자에는 모두 몇 개가 들어 있을까요?", ans: "48", unit: "개",
+      hints: ["'모두 몇 개'를 묻고 있어요. 한 상자에 들어 있는 수와 상자 수를 찾아보세요.", "같은 수를 여러 번 더하는 문제예요. 12를 4번 더하거나, 12×4를 계산해 보세요.", "12+12+12+12=48 이므로 답은 48개예요."] },
+    { type: "num", q: "25 + 37 은 얼마일까요?", ans: "62", unit: "",
+      hints: ["두 수를 더하는 문제예요. 일의 자리부터 계산해 보세요.", "일의 자리 5+7=12예요. 2는 쓰고 10은 십의 자리로 올려요.", "십의 자리는 2+3+1(올린 수)=6이에요. 답은 62예요."] },
+    { type: "choice", q: "'다정하다'와 뜻이 가장 비슷한 낱말을 고르세요.", opts: ["상냥하다", "무뚝뚝하다", "지저분하다"], ans: "상냥하다",
+      hints: ["'다정하다'는 사람의 마음이나 태도를 나타내는 말이에요.", "정이 많고 따뜻한 태도를 떠올려 보세요. 반대로 차갑거나 거친 태도는 아니에요.", "정답은 '상냥하다'예요. 부드럽고 따뜻하다는 뜻이 비슷해요."] }
+  ];
+  var cheers = ["괜찮아요, 틀려도 다시 해 보면 돼요.", "아깝다! 한 번 더 생각해 볼까요?", "좋은 시도예요. 어디까지 맞았는지 살펴봐요."];
+  var hs = { i: 0, tries: 0, shown: 0, solved: [], log: [], state: "ask", msg: "", pick: null };
+  function renderHint() {
+    var box = $("#hint-card");
+    if (hs.i >= qs.length) {
+      var total = hs.log.reduce(function (a, b) { return a + b.tries; }, 0);
+      box.innerHTML = '<h3 style="margin-top:0">오늘의 연습 기록</h3><table class="cmp"><tr><th>문제</th><th>풀기까지 시도</th><th>열어 본 힌트</th></tr>'
+        + hs.log.map(function (l, k) { return "<tr><td>" + (k + 1) + "번</td><td>" + l.tries + "번</td><td>" + l.hints + "단계</td></tr>"; }).join("")
+        + '</table><div class="msg ok">세 문제를 끝까지 해냈어요! 다시 도전한 횟수는 점수가 아니라 성장 기록이에요. (시도 합계 ' + total + "번)</div>"
+        + '<button class="btn" id="hint-restart">처음부터 다시 하기</button>';
+      $("#hint-restart").addEventListener("click", function () { hs = { i: 0, tries: 0, shown: 0, solved: [], log: [], state: "ask", msg: "", pick: null }; renderHint(); });
+      return;
+    }
+    var q = qs[hs.i];
+    var dots = '<div class="dots" aria-label="진행 상황">' + qs.map(function (_, k) { return '<i class="' + (k < hs.i ? "done" : k === hs.i ? "cur" : "") + '"></i>'; }).join("") + "</div>";
+    var h = dots + '<p><b>' + (hs.i + 1) + '번.</b> ' + esc(q.q) + '</p>';
+    if (hs.state === "ask") {
+      if (q.type === "num") h += '<div class="row"><input type="text" id="hint-in" inputmode="numeric" style="max-width:160px" aria-label="답"> ' + esc(q.unit) + '</div>';
+      else h += q.opts.map(function (o, k) { return '<label style="display:block;margin:4px 0"><input type="radio" name="hint-opt" value="' + esc(o) + '"' + (hs.pick === o ? " checked" : "") + '> ' + esc(o) + "</label>"; }).join("");
+      h += '<div class="row" style="margin-top:8px"><button class="btn" id="hint-check">확인</button><button class="btn ghost" id="hint-open"' + (hs.shown >= 3 ? " disabled" : "") + ">힌트 " + (hs.shown + 1 > 3 ? "" : (hs.shown + 1) + "단계 ") + "열기</button></div>";
+      for (var k = 0; k < hs.shown; k++) h += '<div class="hint"><b>힌트 ' + (k + 1) + '.</b> ' + esc(q.hints[k]) + "</div>";
+      if (hs.msg) h += '<div class="msg warn" aria-live="polite">' + esc(hs.msg) + "</div>";
+      if (hs.tries > 0) h += '<p class="tiny">지금까지 ' + hs.tries + "번 도전했어요.</p>";
+      if (hs.tries > 0 && hs.msg) h += '<p class="tiny">다음에 무엇을 할까요?</p><div class="row"><button class="chip" data-act="again">한 번 더 해 볼게</button><button class="chip" data-act="hint">힌트 볼래</button><button class="chip" data-act="friend">친구에게 물어볼래</button></div>';
+    } else {
+      h += '<div class="msg ok"><b>정답이에요!</b> ' + hs.tries + "번 만에 해냈어요. 힌트는 " + hs.shown + "단계까지 열었어요.</div>"
+        + '<div class="hint"><b>풀이.</b> ' + esc(q.hints[2]) + '</div><button class="btn" id="hint-next">' + (hs.i === qs.length - 1 ? "기록 보기" : "다음 문제") + "</button>";
+    }
+    box.innerHTML = h;
+    var ck = $("#hint-check"), op = $("#hint-open");
+    if (ck) {
+      var run = function () {
+        var v = q.type === "num" ? ($("#hint-in").value || "").replace(/[^0-9]/g, "") : (($("input[name=hint-opt]:checked") || {}).value || "");
+        if (!v) { hs.msg = "답을 먼저 써 주세요."; renderHint(); return; }
+        hs.tries++; hs.pick = null;
+        if (v === q.ans) { hs.state = "done"; hs.msg = ""; } else { hs.msg = cheers[(hs.tries - 1) % cheers.length]; }
+        renderHint();
+      };
+      ck.addEventListener("click", run);
+      var inp = $("#hint-in"); if (inp) inp.addEventListener("keydown", function (e) { if (e.key === "Enter") run(); });
+      op.addEventListener("click", function () { if (hs.shown < 3) { hs.shown++; hs.msg = ""; renderHint(); } });
+      $$("[data-act]", box).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var a = b.dataset.act;
+          if (a === "hint") { if (hs.shown < 3) hs.shown++; hs.msg = "힌트를 열었어요. 다시 풀어 보세요."; }
+          else if (a === "again") hs.msg = "좋아요. 다시 천천히 풀어 보세요.";
+          else hs.msg = "친구와 풀이 방법을 이야기해 보세요. 답이 아니라 방법을 물어보는 거예요.";
+          renderHint();
+        });
+      });
+    } else {
+      $("#hint-next").addEventListener("click", function () {
+        hs.log.push({ tries: hs.tries, hints: hs.shown }); hs.i++; hs.tries = 0; hs.shown = 0; hs.state = "ask"; hs.msg = ""; renderHint();
+      });
+    }
+  }
+  renderHint();
+
+  /* =====================================================
+     3. 오답 AI 바로잡기
+     ===================================================== */
+  var cards = [
+    { t: "소리는 물체가 떨릴 때 만들어진다.", ok: true },
+    { t: "큰북을 세게 치면 작은 소리가 난다.", ok: false, fix: "큰북을 세게 치면 큰 소리가 난다.", why: "세게 칠수록 북이 크게 떨려서 소리가 커져요." },
+    { t: "소리는 공기 같은 물질을 통해 귀까지 전달된다.", ok: true },
+    { t: "소리가 나는 스피커 위에 좁쌀을 올려 두면 좁쌀은 움직이지 않는다.", ok: false, fix: "소리가 나는 스피커 위에 좁쌀을 올려 두면 좁쌀이 튀어 오른다.", why: "스피커가 떨리면서 위에 있는 좁쌀도 흔들려요." },
+    { t: "높은 소리는 떨림이 느리고, 낮은 소리는 떨림이 빠르다.", ok: false, fix: "높은 소리는 떨림이 빠르고, 낮은 소리는 떨림이 느리다.", why: "떨림이 빠를수록 높은 소리가 나요." }
+  ];
+  var picked = {}, checked = false;
+  function renderWrong() {
+    var box = $("#wrong-list"); box.innerHTML = "";
+    cards.forEach(function (c, i) {
+      var b = document.createElement("button"); b.className = "sent"; b.disabled = false;
+      b.setAttribute("aria-pressed", picked[i] ? "true" : "false");
+      b.textContent = (i + 1) + ". " + c.t;
+      if (checked) {
+        if (!c.ok && picked[i]) b.classList.add("found");
+        else if (!c.ok && !picked[i]) b.classList.add("missed");
+        else if (c.ok && picked[i]) b.classList.add("wrongpick");
+      }
+      b.addEventListener("click", function () { if (checked) return; picked[i] = !picked[i]; renderWrong(); });
+      box.appendChild(b);
+    });
+  }
+  $("#check-wrong").addEventListener("click", function () {
+    checked = true; renderWrong();
+    var found = 0, miss = 0, wrong = 0, total = 0;
+    cards.forEach(function (c, i) { if (!c.ok) { total++; if (picked[i]) found++; else miss++; } else if (picked[i]) wrong++; });
+    var h = '<div class="msg ' + (found === total && !wrong ? "ok" : "warn") + '">틀린 문장 ' + total + "개 중 <b>" + found + "개</b>를 찾았어요."
+      + (miss ? " 놓친 문장은 빨간색으로 표시했어요." : "") + (wrong ? " 맞는 문장을 틀렸다고 고른 것이 " + wrong + "개 있어요(줄이 그어진 문장)." : "") + "</div>";
+    h += '<h3>고쳐 쓰기</h3><p class="tiny">틀린 문장을 먼저 내 말로 고쳐 써 본 뒤, 아래 예시와 비교해 보세요.</p>';
+    cards.forEach(function (c, i) {
+      if (c.ok) return;
+      h += '<div class="card"><p><b>' + (i + 1) + '번 고쳐 쓰기</b></p><textarea id="fix' + i + '" style="min-height:56px" aria-label="' + (i + 1) + '번 문장 고쳐 쓰기"></textarea>'
+        + '<details style="margin-top:6px"><summary style="cursor:pointer">예시 답 보기</summary><p style="margin:6px 0 0"><b>고친 문장:</b> ' + esc(c.fix) + "<br><b>이유:</b> " + esc(c.why) + "</p></details></div>";
+    });
+    $("#wrong-result").innerHTML = h;
+  });
+  $("#reset-wrong").addEventListener("click", function () { picked = {}; checked = false; $("#wrong-result").innerHTML = ""; renderWrong(); });
+  renderWrong();
+
+  /* =====================================================
+     4. 가정 미션
+     ===================================================== */
+  var places = ["거실", "식탁 근처", "부모님이 볼 수 있는 곳"], placeSel = ["거실"];
+  var rules = ["이름, 주소, 전화번호는 입력하지 않기", "AI가 한 말은 책이나 어른에게 확인하기", "불편한 내용이 나오면 바로 어른에게 말하기", "숙제를 통째로 맡기지 않기", "AI는 친구를 대신할 수 없다는 것 기억하기"];
+  var ruleSel = [0, 1, 2];
+  function chipGroup(id, arr, sel, byIndex) {
+    var box = $(id); box.innerHTML = "";
+    arr.forEach(function (t, i) {
+      var key = byIndex ? i : t, b = document.createElement("button"); b.className = "chip"; b.textContent = t;
+      b.setAttribute("aria-pressed", sel.indexOf(key) >= 0 ? "true" : "false");
+      b.addEventListener("click", function () { var k = sel.indexOf(key); if (k >= 0) sel.splice(k, 1); else sel.push(key); b.setAttribute("aria-pressed", k >= 0 ? "false" : "true"); renderAgree(); });
+      box.appendChild(b);
+    });
+  }
+  function agreeText() {
+    var name = $("#ag-name").value.trim() || "우리 가족", t = $("#ag-time").value, own = $("#ag-own").value.trim();
+    var lines = ["[" + name + "의 AI 사용 약속]", "사용 시간: " + t, "사용 장소: " + (placeSel.length ? placeSel.join(", ") : "함께 정해요")];
+    ruleSel.slice().sort().forEach(function (i, k) { lines.push((k + 1) + ". " + rules[i]); });
+    if (own) lines.push((ruleSel.length + 1) + ". " + own);
+    return lines;
+  }
+  function renderAgree() {
+    var l = agreeText(), name = $("#ag-name").value.trim() || "우리 가족";
+    var h = "<h3>" + esc(name) + "의 AI 사용 약속</h3><p><b>사용 시간</b> " + esc($("#ag-time").value) + "<br><b>사용 장소</b> " + esc(placeSel.length ? placeSel.join(", ") : "함께 정해요") + "</p><ul>";
+    ruleSel.slice().sort().forEach(function (i) { h += "<li>" + esc(rules[i]) + "</li>"; });
+    var own = $("#ag-own").value.trim(); if (own) h += "<li>" + esc(own) + "</li>";
+    h += "</ul>";
+    if (ruleSel.length < 3) h += '<p style="color:#a15c00">약속을 3개 이상 골라 주세요.</p>';
+    h += '<p style="text-align:right;margin:10px 0 0">가족이 함께 서명해요 ______________</p>';
+    $("#ag-card").innerHTML = h;
+  }
+  chipGroup("#ag-place", places, placeSel, false); chipGroup("#ag-rules", rules, ruleSel, true);
+  ["#ag-time", "#ag-name", "#ag-own"].forEach(function (s) { $(s).addEventListener("input", renderAgree); });
+  $("#ag-copy").addEventListener("click", function () {
+    var st = $("#ag-copy-state");
+    try { navigator.clipboard.writeText(agreeText().join("\n")).then(function () { st.textContent = "복사했어요."; }, function () { st.textContent = "복사할 수 없어요. 카드를 보고 활동지에 적어 주세요."; }); }
+    catch (e) { st.textContent = "복사할 수 없어요. 카드를 보고 활동지에 적어 주세요."; }
+  });
+  renderAgree();
+
+  var deckAll = ["오늘 가장 힘이 된 말은 무엇이었나요?", "속상했을 때 누가 곁에 있어 주면 좋겠나요?", "친구가 놀림받는 것을 보면 어떻게 하고 싶나요?", "내가 들으면 기분 좋아지는 말은 무엇인가요?", "요즘 학교에서 가장 즐거웠던 순간은 언제인가요?", "화가 났을 때 마음을 가라앉히는 나만의 방법이 있나요?", "가족에게 고마웠던 일을 한 가지 말해 볼까요?", "최근에 실수했을 때 어떤 말을 들으면 힘이 났나요?", "AI에게 물어보기 전에 먼저 해 보면 좋은 일은 무엇일까요?", "AI가 해 줄 수 없고 가족만 해 줄 수 있는 일은 무엇일까요?", "내가 누군가에게 해 주고 싶은 따뜻한 말은 무엇인가요?", "다음 주에 우리 가족이 함께 해 보고 싶은 일은 무엇인가요?"];
+  var flipped = [false, false, false], hand = [];
+  function draw() {
+    var pool = deckAll.slice(); hand = []; flipped = [false, false, false];
+    for (var i = 0; i < 3; i++) hand.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    renderDeck();
+  }
+  function renderDeck() {
+    var box = $("#deck"); box.innerHTML = "";
+    hand.forEach(function (t, i) {
+      var b = document.createElement("button"); b.className = "cardface" + (flipped[i] ? " back" : "");
+      b.textContent = flipped[i] ? t : "마음 대화 카드 " + (i + 1) + " (눌러서 뒤집기)";
+      b.setAttribute("aria-label", flipped[i] ? t : "카드 " + (i + 1) + " 뒤집기");
+      b.addEventListener("click", function () { flipped[i] = !flipped[i]; renderDeck(); });
+      box.appendChild(b);
+    });
+  }
+  $("#draw").addEventListener("click", draw);
+  draw();
+})();
+</script>
+</body>
+</html>
